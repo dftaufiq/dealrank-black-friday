@@ -1,5 +1,9 @@
 # DealRank — Black Friday 2026 Savings Leaderboard
 
+[![make.fun · black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![rank](https://make.fun/badge/black-friday-deal-finder-01/dftaufiq/dealrank-black-friday/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![reward](https://make.fun/badge/black-friday-deal-finder-01/dftaufiq/dealrank-black-friday/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+
 A static deal finder for the make.fun `black-friday-deal-finder-01`
 bounty (resubmit round 3). The idea is a **leaderboard, not a catalogue**:
 every deal is ranked by **dollars saved**, with the biggest save as a
