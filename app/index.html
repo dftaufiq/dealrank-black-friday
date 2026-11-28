@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealRank — Black Friday 2026 Savings Leaderboard</title>
+<meta name="description" content="60 real Black Friday & Cyber Monday deals, ranked by dollars saved. Every price checked 28 Nov 2026 at the store.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc700'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='900' text-anchor='middle' font-family='Arial' fill='%23000'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo">DEAL<span>RANK</span></span>
+      <span class="tag">BLACK FRIDAY 2026 &middot; CYBER MONDAY</span>
+    </div>
+    <div class="stats" id="stats">60 verified deals &middot; 4 stores</div>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <section class="controls" aria-label="Search and filters">
+    <input id="q" type="search" placeholder="Search a product, brand or store…" aria-label="Search deals">
+    <select id="sort" aria-label="Sort deals">
+      <option value="save">Sort: biggest $ saved</option>
+      <option value="pct">Sort: biggest % off</option>
+      <option value="price">Sort: lowest price</option>
+      <option value="name">Sort: name A–Z</option>
+    </select>
+    <select id="minpct" aria-label="Minimum discount">
+      <option value="0">Any discount</option>
+      <option value="30">30% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+  </section>
+  <div class="pills" id="catpills" aria-label="Filter by category"></div>
+  <div class="pills stores" id="storepills" aria-label="Filter by store"></div>
+  <p class="count" id="count"></p>
+
+  <section id="board" aria-label="Top 10 by dollars saved"></section>
+  <section id="grid" aria-label="All deals"></section>
+  <section id="detail" aria-label="Deal detail" hidden></section>
+</main>
+
+<footer class="wrap">
+  <h2>How every deal was checked</h2>
+  <p>Each price on this page was read by the maker on <strong>28 Nov 2026, 08:04–08:10 WIB</strong> from a deals source that names the store and shows both prices (The Shortcut, iClarified, Benzinga, FINCHANNEL, PopSci, or a live check on the store page). The source is named on every deal. Prices can change or sell out — the store link is the final word.</p>
+  <p><strong>Verdict rules.</strong> REAL DEAL = a new lowest price, or 50% off or more, or $300+ saved. STRONG = 25% off or more. ROUTINE = under 25% off, or a bundle whose value is the game and the months online — called honestly, not dressed up as a bargain.</p>
+  <p>DealRank is an independent leaderboard. It is not affiliated with Amazon, Best Buy, Walmart or Target. Store names are used only to say where each deal lives.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

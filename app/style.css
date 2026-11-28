@@ -1,0 +1,139 @@
+/* DealRank — Black Friday 2026 savings leaderboard. One job: make the
+   biggest savings impossible to miss. Dark board, gold brand, red savings. */
+* { box-sizing: border-box; }
+:root {
+  --bg: #0b0b10; --panel: #17171f; --panel2: #1f1f2a; --line: #2c2c3a;
+  --ink: #f5f2ea; --muted: #a9a9b8; --gold: #ffc700; --red: #ff3b30;
+  --green: #22c55e; --amber: #f59e0b; --blue: #38bdf8;
+}
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--gold); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+/* ---- header ---- */
+.topbar { background: #000; border-bottom: 3px solid var(--gold); }
+.topbar .wrap { display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; padding-top: 14px; padding-bottom: 12px; flex-wrap: wrap; }
+.logo { font-size: 34px; font-weight: 900; letter-spacing: .5px; color: var(--gold); }
+.logo span { color: #fff; }
+.tag { margin-left: 12px; font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--muted); }
+.stats { font-size: 13px; font-weight: 700; color: var(--ink); }
+.stats b { color: var(--gold); }
+
+/* ---- controls ---- */
+.controls { display: flex; gap: 10px; margin: 16px 0 10px; flex-wrap: wrap; }
+.controls input[type="search"] { flex: 1 1 320px; }
+.controls input, .controls select { background: var(--panel); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+.controls input:focus, .controls select:focus { outline: 2px solid var(--gold); }
+.pills { display: flex; gap: 6px; flex-wrap: nowrap; margin: 4px 0; overflow-x: auto; scrollbar-width: none; }
+.pills::-webkit-scrollbar { display: none; }
+.pill { border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.pill.on { background: var(--gold); color: #000; border-color: var(--gold); }
+.count { color: var(--muted); font-size: 13px; margin: 8px 0 14px; }
+.count b { color: var(--ink); }
+
+/* ---- leaderboard board ---- */
+.board-top { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
+.hero { background: linear-gradient(135deg, #2a1e00, var(--panel) 55%);
+  border: 2px solid var(--gold); border-radius: 14px; padding: 18px 20px; }
+.hero .kicker { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--gold); }
+.hero h1 { font-size: 27px; line-height: 1.15; margin: 8px 0 4px; }
+.hero .storechip { margin-top: 2px; }
+.hero .prices { display: flex; align-items: baseline; gap: 14px; margin: 10px 0 4px; flex-wrap: wrap; }
+.hero .now { font-size: 52px; font-weight: 900; color: #fff; letter-spacing: -1px; }
+.hero .was { font-size: 22px; color: var(--muted); text-decoration: line-through; }
+.hero .save { font-size: 30px; font-weight: 900; color: #fff; background: var(--red);
+  border-radius: 10px; padding: 4px 12px; }
+.hero .pct { font-size: 20px; font-weight: 800; color: var(--red); }
+.hero .evidence { color: var(--ink); margin: 8px 0; font-size: 15px; }
+.hero .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; background: var(--gold); color: #000; font-weight: 800;
+  border-radius: 8px; padding: 10px 16px; text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+.meta { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+.top5 { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.top5 h2, .rest10 h2, .gridhead { font-size: 15px; letter-spacing: 1.5px; margin: 0 0 10px; color: var(--gold); }
+.lrow { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center;
+  padding: 9px 2px; border-top: 1px solid var(--line); }
+.lrow:first-of-type { border-top: 0; }
+.lrow .rank { font-size: 22px; font-weight: 900; color: var(--gold); text-align: center; }
+.lrow .nm { font-weight: 700; font-size: 14.5px; }
+.lrow .nm small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.lrow .sv { text-align: right; }
+.lrow .sv b { display: block; font-size: 17px; color: #fff; }
+.lrow .sv span { font-size: 12.5px; color: var(--muted); }
+.lrow .sv span s { margin-right: 4px; }
+
+/* rows 6-10 */
+.rest10 { margin-top: 14px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 14px; padding: 14px 16px; }
+.rest10 .lrow { grid-template-columns: 30px 1fr auto auto; }
+.badge-pct { background: var(--red); color: #fff; font-weight: 800; border-radius: 6px;
+  padding: 3px 8px; font-size: 13px; white-space: nowrap; }
+
+/* ---- deal grid ---- */
+.gridhead { margin: 22px 0 10px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; display: flex; flex-direction: column; }
+.card .top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.storechip { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .5px;
+  border-radius: 5px; padding: 3px 8px; text-transform: uppercase; white-space: nowrap; }
+.store-Amazon { background: #ff9900; color: #000; }
+.store-BestBuy { background: #0046be; color: #fff; }
+.store-Walmart { background: #0071ce; color: #fff; }
+.store-Target { background: #cc0000; color: #fff; }
+.verdict { font-size: 11.5px; font-weight: 800; letter-spacing: .5px; border-radius: 5px;
+  padding: 3px 8px; white-space: nowrap; }
+.verdict-REALDEAL { background: var(--green); color: #04120a; }
+.verdict-STRONG { background: var(--amber); color: #201300; }
+.verdict-ROUTINE { background: #55555f; color: #fff; }
+.card h3 { font-size: 17px; line-height: 1.25; margin: 10px 0 2px; }
+.card .cat { font-size: 12.5px; color: var(--muted); }
+.card .prices { display: flex; align-items: baseline; gap: 10px; margin: 10px 0 2px; flex-wrap: wrap; }
+.card .now { font-size: 30px; font-weight: 900; color: #fff; }
+.card .was { font-size: 16px; color: var(--muted); text-decoration: line-through; }
+.card .save { font-size: 15px; font-weight: 800; color: var(--red); }
+.card .evidence { font-size: 13.5px; color: var(--ink); margin: 6px 0 10px; }
+.card .actions { margin-top: auto; display: flex; gap: 10px; align-items: center; }
+.card .actions .btn { padding: 8px 12px; font-size: 14px; }
+.card .actions .det { font-size: 13.5px; }
+.empty { color: var(--muted); padding: 30px 0; text-align: center; }
+
+/* ---- detail ---- */
+.detail { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+.detail .back { font-size: 14px; }
+.detail h1 { font-size: 28px; margin: 10px 0 4px; }
+.detail .prices { display: flex; align-items: baseline; gap: 14px; margin: 12px 0; flex-wrap: wrap; }
+.detail .now { font-size: 46px; font-weight: 900; }
+.detail .was { font-size: 22px; color: var(--muted); text-decoration: line-through; }
+.detail .save { font-size: 24px; font-weight: 900; color: #fff; background: var(--red); border-radius: 8px; padding: 4px 10px; }
+.checkbox { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 14px 0; }
+.checkbox h2 { font-size: 14px; letter-spacing: 1px; margin: 0 0 6px; color: var(--gold); }
+.checkbox p { margin: 4px 0; font-size: 14px; }
+table.compare { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14.5px; }
+table.compare th, table.compare td { border-bottom: 1px solid var(--line); padding: 9px 6px; text-align: left; }
+table.compare th { color: var(--muted); font-size: 12.5px; letter-spacing: 1px; }
+table.compare tr.best td { font-weight: 800; }
+table.compare tr.best td:first-child::after { content: " ★ best"; color: var(--gold); font-size: 12px; }
+
+/* ---- footer ---- */
+footer { border-top: 1px solid var(--line); margin-top: 34px; padding: 18px 20px 34px; color: var(--muted); font-size: 13.5px; }
+footer h2 { color: var(--ink); font-size: 15px; margin: 0 0 6px; }
+footer p { max-width: 900px; }
+
+/* ---- phone ---- */
+@media (max-width: 760px) {
+  .board-top { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .hero .now { font-size: 44px; }
+  .hero h1 { font-size: 23px; }
+  .logo { font-size: 28px; }
+  .rest10 .lrow { grid-template-columns: 26px 1fr auto; }
+  .rest10 .lrow .badge-pct { display: none; }
+}
